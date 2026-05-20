@@ -210,51 +210,6 @@
     </a>
     <!-- END: WhatsApp Floating Button -->
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-                const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-                const tabsTop = document.getElementById('tabs-top');
-                const hamburgerMenu = document.querySelector('.hamburger-menu');
-                const dropBtns = document.querySelectorAll('.dropbtn');
-
-                // ✅ Highlight current page in navbar
-                document.querySelectorAll('#tabs-top a').forEach(link => {
-                    const href = link.getAttribute('href')
-                        .replace('./', '') // remove leading "./"
-                        .replace('/', '')  // remove leading "/"
-                        || 'index.html';
-                    if (href === currentPage) {
-                        link.classList.add('active');
-                    }
-                });
-
-                // ✅ Handle product dropdown highlighting
-                const productPages = [
-                    'casualty.html', 'critical.html', 'cssd.html', 'lab.html',
-                    'opt.html', 'paeds.html', 'radiology.html', 'dental.html', 'oxygen.html'
-                ];
-                if (productPages.includes(currentPage) && dropBtns[0]) {
-                    dropBtns[0].classList.add('active');
-                }
-
-                // ✅ Handle solutions dropdown highlighting
-                const solutionsPages = [
-                    'solutions.html', 'delivery.html', 'sterilization.html',
-                    'laboratory.html', 'wards.html', 'dental_clinic.html',
-                    'mgps.html', 'psa.html'
-                ];
-                if (solutionsPages.includes(currentPage) && dropBtns[1]) {
-                    dropBtns[1].classList.add('active');
-                }
-
-                // ✅ Mobile menu toggle (hamburger)
-                if (hamburgerMenu && tabsTop) {
-                    hamburgerMenu.addEventListener('click', () => {
-                        hamburgerMenu.classList.toggle('active');
-                        tabsTop.classList.toggle('active');
-                    });
-                }
-            });
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>

@@ -179,19 +179,42 @@ img {
     background: rgba(0,65,106,0.08);
 }
 
+/* ── Dropdown panel ──
+   Uses visibility+opacity instead of display:none/block.
+   This avoids layout reflow, which is what caused the shake/flicker.
+   The 120ms delay on closing means the menu stays open while the
+   mouse travels from the button to a link — no more hover loop.
+── */
 .dropdown-content {
-    display: none;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
     position: absolute;
-    top: calc 100%;
+    top: 100%;
     left: 0;
     background: var(--white);
     min-width: 220px;
     border-radius: var(--radius);
     box-shadow: 0 20px 60px rgba(0,65,106,0.16), 0 4px 12px rgba(0,0,0,0.08);
-    overflow: hidden;
     border: 1px solid rgba(0,65,106,0.08);
     padding: 6px;
-    z-index: 100;
+    z-index: 200;
+    transform: translateY(6px);
+    /* Open instantly; close after 120ms delay — prevents hover-gap flicker */
+    transition: opacity 0.18s ease,
+                transform 0.18s ease,
+                visibility 0s linear 0.12s;
+}
+
+/* Desktop: reveal on hover — override the closing delay */
+.dropdown:hover .dropdown-content {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition: opacity 0.18s ease,
+                transform 0.18s ease,
+                visibility 0s linear 0s;
 }
 
 .dropdown-content a {
@@ -202,23 +225,22 @@ img {
     text-decoration: none;
     display: block;
     border-radius: 8px;
-    transition: var(--transition);
+    /* Only animate color/bg — never padding (padding shifts cause reflow jitter) */
+    transition: background 0.15s ease, color 0.15s ease;
 }
 
 .dropdown-content a:hover {
-    background: rgba(0,65,106,0.06);
+    background: rgba(0,65,106,0.07);
     color: var(--primary);
-    padding-left: 18px;
 }
 
-.dropdown:hover .dropdown-content {
-    display: block;
-    animation: dropdownFade 0.18s ease;
-}
-
-@keyframes dropdownFade {
-    from { opacity: 0; transform: translateY(-6px); }
-    to   { opacity: 1; transform: translateY(0); }
+/* Mobile: JS adds .open class to show submenu */
+.dropdown-content.open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0s;
 }
 
 /* ===== HAMBURGER MENU ===== */
@@ -1585,41 +1607,75 @@ button:hover,
 
     .dropdown {
         width: 100%;
+        text-align: center;
     }
 
-    .dropbtn {
-        color: var(--white);
-        font-size: 1.15rem;
-        padding: 0.75rem 2rem;
-        width: 100%;
-        justify-content: center;
-    }
-
-    .dropdown-content {
-        position: static;
-        background: rgba(255,255,255,0.1);
-        box-shadow: none;
-        border: none;
-        border-radius: 0;
-        padding: 0;
-        display: none;
-    }
-
+    /* Disable the CSS hover-based dropdown on mobile entirely */
     .dropdown:hover .dropdown-content {
         display: none;
     }
 
+    .dropbtn {
+        color: var(--white);
+        font-size: 1.1rem;
+        padding: 0.75rem 1.5rem;
+        width: 100%;
+        justify-content: center;
+        border-radius: 8px;
+    }
+
+    .dropbtn:hover {
+        background: rgba(255,255,255,0.12);
+        color: var(--white);
+    }
+
+    /* Mobile dropdown panel — hidden by default, shown via JS .open class */
+    .dropdown-content {
+        position: static;
+        background: rgba(255,255,255,0.08);
+        box-shadow: none;
+        border: none;
+        border-radius: 10px;
+        padding: 4px 8px;
+        margin: 4px 0 8px;
+        width: 100%;
+        /* Override desktop visibility approach with display for mobile */
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+        max-height: 0;
+        overflow: hidden;
+        transform: none;
+        transition: opacity 0.2s ease, max-height 0.25s ease, visibility 0s linear 0.2s;
+    }
+
+    /* Disable desktop hover-show on mobile */
+    .dropdown:hover .dropdown-content {
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+        max-height: 0;
+    }
+
+    .dropdown-content.open {
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+        max-height: 500px;
+        transition: opacity 0.2s ease, max-height 0.25s ease, visibility 0s linear 0s;
+    }
+
     .dropdown-content a {
-        color: rgba(255,255,255,0.85);
+        color: rgba(255,255,255,0.9);
         text-align: center;
-        border-radius: 0;
+        border-radius: 8px;
         font-size: 0.95rem;
+        padding: 10px 14px;
     }
 
     .dropdown-content a:hover {
-        background: rgba(255,255,255,0.1);
+        background: rgba(255,255,255,0.12);
         color: var(--white);
-        padding-left: 14px;
     }
 
     .hamburger-menu {
@@ -1690,6 +1746,20 @@ button:hover,
         gap: 1.5rem;
     }
 
+    .contact-info {
+        grid-template-columns: 1fr;
+    }
+
+    /* Tech page services */
+    #support-services,
+    #support-services-large {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .service-item {
+        border-right: none;
+    }
+
     #about {
         flex-direction: column;
     }
@@ -1706,11 +1776,11 @@ button:hover,
 
 @media (max-width: 640px) {
     body {
-        padding-top: 100px;
+        padding-top: 80px;
     }
 
     #logo img {
-        max-height: 70px;
+        max-height: 64px;
     }
 
     .hero {
@@ -1718,7 +1788,7 @@ button:hover,
     }
 
     .gallery {
-        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        grid-template-columns: repeat(2, 1fr);
         gap: 1rem;
         padding: 1.5rem;
     }
@@ -1727,17 +1797,21 @@ button:hover,
         aspect-ratio: 1;
     }
 
+    .department-tabs {
+        gap: 0.4rem;
+    }
+
     .department-tabs a {
         font-size: 0.75rem;
-        padding: 0.4rem 0.85rem;
+        padding: 0.4rem 0.75rem;
     }
 
     section {
-        padding: 3rem 4%;
+        padding: 2.5rem 4%;
     }
 
     .vision-mission-box {
-        padding: 2rem 1.5rem;
+        padding: 1.75rem 1.25rem;
     }
 
     .solutions-container {
@@ -1746,12 +1820,86 @@ button:hover,
     }
 
     .main-content {
-        padding: 1.5rem;
+        padding: 1.25rem;
     }
 
+    /* ── tech.html: service cards stack to single column on phones ── */
     #support-services,
     #support-services-large {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr;
+    }
+
+    #support-hero {
+        padding: 48px 5%;
+    }
+
+    #support-hero .hero-tagline h1 {
+        font-size: clamp(1.5rem, 6vw, 2rem);
+    }
+
+    .service-item {
+        border-right: none;
+        border-bottom: 1px solid rgba(0,65,106,0.07);
+        padding: 2rem 1.25rem;
+    }
+
+    .service-item img {
+        height: 180px;
+    }
+
+    .why-choose-container {
+        gap: 1.5rem;
+    }
+
+    .benefits-list li {
+        padding: 0.85rem 1rem;
+    }
+
+    /* ── contact.html: stack all contact cards + form ── */
+    .contact-hero {
+        padding: 3rem 5% 2rem;
+    }
+
+    .contact-hero h1 {
+        font-size: clamp(1.6rem, 6vw, 2rem);
+    }
+
+    .contact-info {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .contact-method {
+        padding: 1.25rem;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .contact-method img {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+    }
+
+    .contact-form-container {
+        flex-direction: column;
+        padding: 1.25rem;
+        gap: 1.5rem;
+        border-radius: var(--radius-sm);
+    }
+
+    .contact-info-item {
+        padding: 1.25rem;
+    }
+
+    .contact-info-item ul {
+        padding-left: 1rem;
+    }
+
+    .submit-btn {
+        padding: 14px;
+        font-size: 1rem;
     }
 }
 

@@ -262,45 +262,6 @@
             <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
         </a>
 
-    <script>
-        // navigation-handler.js
-
-        document.addEventListener('DOMContentLoaded', () => {
-            // 1. Get the current URL path (e.g., "/physio.html")
-            const currentPath = window.location.pathname.split('/').pop();
-
-            // 2. Select all the links within your main navigation
-            const navLinks = document.querySelectorAll('#tabs-top a');
-
-            // 3. Iterate over each link
-            navLinks.forEach(link => {
-                // Get the link's target filename (e.g., "physio.html")
-                const linkPath = link.getAttribute('href').split('/').pop();
-
-                // Handle dropdown links where the 'href' might be '#' or an empty string
-                // We only want to process links that actually point to a page
-                if (linkPath === "" || linkPath === "#") {
-                    return; // Skip links without a filename target
-                }
-
-                // 4. Compare the link's target to the current page's file name
-                if (linkPath === currentPath) {
-                    // Remove the hardcoded 'active' class from HTML if it exists, then add it
-                    link.classList.add('active');
-            
-                    // Also ensure parent dropdowns are highlighted if necessary (optional)
-                    let parentDropdown = link.closest('.dropdown');
-                    if (parentDropdown) {
-                        parentDropdown.querySelector('.dropbtn').classList.add('active');
-                    }
-                } else {
-                    // Ensure the 'active' class is removed from non-matching links
-                    link.classList.remove('active');
-                }
-            });
-
-            console.log(`Navigation handler executed. Active page: ${currentPath}`);
-        });
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
