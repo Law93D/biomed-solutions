@@ -1610,11 +1610,6 @@ button:hover,
         text-align: center;
     }
 
-    /* Disable the CSS hover-based dropdown on mobile entirely */
-    .dropdown:hover .dropdown-content {
-        display: none;
-    }
-
     .dropbtn {
         color: var(--white);
         font-size: 1.1rem;
@@ -1647,14 +1642,6 @@ button:hover,
         overflow: hidden;
         transform: none;
         transition: opacity 0.2s ease, max-height 0.25s ease, visibility 0s linear 0.2s;
-    }
-
-    /* Disable desktop hover-show on mobile */
-    .dropdown:hover .dropdown-content {
-        visibility: hidden;
-        opacity: 0;
-        pointer-events: none;
-        max-height: 0;
     }
 
     .dropdown-content.open {

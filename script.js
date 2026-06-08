@@ -126,7 +126,7 @@ document.addEventListener("DOMContentLoaded", () => {
             e.preventDefault();
             e.stopPropagation();
 
-            const content = btn.nextElementSibling;
+            const content = btn.parentElement.querySelector('.dropdown-content');
             if (!content || !content.classList.contains('dropdown-content')) return;
 
             const isOpen = content.classList.contains('open');
