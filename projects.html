@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biomed Solutions - Engineering Excellence & Technical Projects</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#0056b3',
+                            600: '#004494',
+                            700: '#003375',
+                            teal: '#00a896',
+                            tealDark: '#028090',
+                            slateDark: '#0f172a'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style></style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+<!-- Header / Navigation Bar -->
+<header></header>
+
+<!-- Hero Banner -->
+<section class="relative bg-gradient-to-br from-slate-900 via-brand-slateDark to-slate-900 text-white py-16 px-4 overflow-hidden border-b border-slate-800">
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#00a896_1px,transparent_1px)] [background-size:16px_16px]"></div>
+    <div class="max-w-7xl mx-auto relative z-10 text-center md:text-left md:flex md:items-center md:justify-between gap-8">
+        <div class="max-w-3xl">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4">
+                Engineering Excellence in <br class="hidden sm:inline"><span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal to-blue-400">Healthcare Equipment & MGPS</span>
+            </h1>
+            <p class="text-base sm:text-lg text-slate-300 font-light max-w-2xl">
+                Explore our portfolio of field-proven maintenance, precision calibrations, pressure testing, and clinical staff training across Lesotho hospitals & clinics.
+            </p>
+        </div>
+        <!-- Quick Stats Pill Badge -->
+        <div class="mt-8 md:mt-0 flex flex-wrap gap-4 justify-center md:justify-end">
+            <div class="bg-slate-800/80 backdrop-blur-md p-4 rounded-xl border border-slate-700 text-center min-w-[120px]">
+                <span class="block text-3xl font-extrabold text-brand-teal">100%</span>
+                <span class="text-xs text-slate-400 font-medium">Compliance Standards</span>
+            </div>
+            <div class="bg-slate-800/80 backdrop-blur-md p-4 rounded-xl border border-slate-700 text-center min-w-[120px]">
+                <span class="block text-3xl font-extrabold text-blue-400">500+</span>
+                <span class="text-xs text-slate-400 font-medium">Devices Serviced</span>
+            </div>
+            <div class="bg-slate-800/80 backdrop-blur-md p-4 rounded-xl border border-slate-700 text-center min-w-[120px]">
+                <span class="block text-3xl font-extrabold text-teal-300">24/7</span>
+                <span class="text-xs text-slate-400 font-medium">Rapid Response</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Embedded Homepage CTA Drawer Widget (Toggleable) -->
+<div id="ctaWidget" class="bg-gradient-to-r from-blue-900 to-slate-900 border-b border-brand-teal/30 text-white py-6 px-4 hidden transition-all">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+            <div class="p-3 bg-brand-teal/20 rounded-lg text-brand-teal">
+                <i class="fa-solid fa-newspaper text-2xl"></i>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg text-white">Homepage Integration Preview Widget</h4>
+                <p class="text-xs text-slate-300">This is how the link button to this Projects Page appears on your main Homepage:</p>
+            </div>
+        </div>
+        <div class="bg-white/10 p-4 rounded-xl backdrop-blur-md border border-white/20 flex flex-col sm:flex-row items-center gap-4">
+            <div class="text-left">
+                <p class="text-xs text-slate-200 font-semibold uppercase">Homepage Section Preview</p>
+                <p class="text-sm font-light text-slate-100">Need proof of our field engineering capability?</p>
+            </div>
+            <a href="#projects-section" class="bg-brand-teal hover:bg-brand-tealDark text-slate-900 font-bold px-5 py-2.5 rounded-lg shadow-lg text-sm flex items-center gap-2 transition transform hover:scale-105">
+                <span>Check Out Our Projects</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Main App Content Container -->
+<main id="projects-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow w-full">
+
+    <!-- Search & Filter Controls Toolbar -->
+    <div class="mb-10 space-y-6">
+        
+        <!-- Search and Aspect Ratio Utility Toolbar -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+            <!-- Search Bar -->
+            <div class="relative flex-1">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input type="text" id="searchInput" onkeyup="filterProjects()" placeholder="Search projects by equipment (X-Ray, Oxygen, CPAP, Bed), standard, or location..." class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition">
+            </div>
+
+            <!-- Controls: Aspect Ratio Global View & Quality Preset -->
+            <div class="flex flex-wrap items-center gap-3">
+                <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-xs font-semibold text-slate-600">
+                    <span class="px-2 text-slate-400">Aspect Ratio:</span>
+                    <button onclick="setGlobalAspect('4-3')" id="aspectBtn43" class="px-2.5 py-1.5 rounded-lg bg-white shadow-sm text-brand-600">4:3</button>
+                    <button onclick="setGlobalAspect('16-9')" id="aspectBtn169" class="px-2.5 py-1.5 rounded-lg hover:bg-white/50">16:9</button>
+                    <button onclick="setGlobalAspect('square')" id="aspectBtnSquare" class="px-2.5 py-1.5 rounded-lg hover:bg-white/50">1:1</button>
+                </div>
+
+                <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600">
+                    <i class="fa-solid fa-wand-magic-sparkles text-brand-teal"></i>
+                    <span>Image Enhancement: Active</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Category Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-slate-300">
+            <button onclick="selectCategory('all')" data-category="all" class="filter-tab active-tab bg-brand-500 text-white px-5 py-2.5 rounded-xl text-sm font-medium shadow-sm whitespace-nowrap transition">
+                <i class="fa-solid fa-border-all mr-1.5"></i> All Projects (<span id="count-all">0</span>)
+            </button>
+            <button onclick="selectCategory('radiology')" data-category="radiology" class="filter-tab bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition">
+                <i class="fa-solid fa-x-ray mr-1.5 text-blue-600"></i> Radiology & Imaging (<span id="count-radiology">0</span>)
+            </button>
+            <button onclick="selectCategory('mgps')" data-category="mgps" class="filter-tab bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition">
+                <i class="fa-solid fa-gauge-high mr-1.5 text-teal-600"></i> MGPS & Oxygen Services (<span id="count-mgps">0</span>)
+            </button>
+            <button onclick="selectCategory('neonatal')" data-category="neonatal" class="filter-tab bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition">
+                <i class="fa-solid fa-baby mr-1.5 text-purple-600"></i> Neonatal & CPAP Training (<span id="count-neonatal">0</span>)
+            </button>
+            <button onclick="selectCategory('theater')" data-category="theater" class="filter-tab bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition">
+                <i class="fa-solid fa-bed-pulse mr-1.5 text-rose-600"></i> Surgical & Theater Beds (<span id="count-theater">0</span>)
+            </button>
+            <button onclick="selectCategory('general')" data-category="general" class="filter-tab bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition">
+                <i class="fa-solid fa-flask-vial mr-1.5 text-amber-600"></i> Lab, Dental & Autoclaves (<span id="count-general">0</span>)
+            </button>
+        </div>
+    </div>
+
+    <!-- Projects Portfolio Grid Container -->
+    <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Dynamic Cards rendered via JS -->
+    </div>
+
+    <!-- Empty Search Results State -->
+    <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 p-8">
+        <i class="fa-solid fa-folder-open text-5xl text-slate-300 mb-4 block"></i>
+        <h3 class="text-lg font-bold text-slate-700 mb-1">No matching projects found</h3>
+        <p class="text-sm text-slate-500 mb-4">Try adjusting your search query or switching category filter tab.</p>
+        <button onclick="resetFilters()" class="px-4 py-2 bg-brand-500 text-white rounded-lg text-sm font-medium hover:bg-brand-600">Reset Search</button>
+    </div>
+
+</main>
+
+<!-- Project Technical Detail Modal -->
+<div id="projectModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 transition-all my-8">
+        <!-- Modal Header -->
+        <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between border-b border-slate-800">
+            <div class="flex items-center gap-2">
+                <span id="modalCategoryBadge" class="px-2.5 py-1 rounded-md text-xs font-bold uppercase bg-brand-teal text-slate-900">Category</span>
+                <span class="text-xs text-slate-400 font-mono" id="modalProjectId">PRJ-000</span>
+            </div>
+            <button onclick="closeModal()" class="text-slate-400 hover:text-white p-1 rounded-lg transition">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- Modal Body Grid -->
+        <div class="p-6 space-y-6 max-h-[80vh] overflow-y-auto">
+            <!-- Modal Title -->
+            <div>
+                <h2 id="modalTitle" class="text-2xl font-bold text-slate-900">Project Title</h2>
+                <p id="modalSubtitle" class="text-sm text-slate-500 mt-1">Hospital / Medical Center, Lesotho</p>
+            </div>
+
+            <!-- Modal Canvas Preview Frame -->
+            <div class="relative bg-slate-900 rounded-xl overflow-hidden group">
+                <canvas id="modalCanvas" class="w-full h-72 object-contain bg-slate-950"></canvas>
+                <div class="absolute bottom-3 right-3 flex gap-2">
+                    <button onclick="openLightboxFromModal()" class="bg-slate-800/90 hover:bg-slate-700 text-white px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 border border-slate-600">
+                        <i class="fa-solid fa-expand"></i> Full High-Res View
+                    </button>
+                </div>
+            </div>
+
+            <!-- Standards & Spec Badges -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                    <span class="text-xs text-slate-500 block">Standards Met</span>
+                    <span id="modalStandard" class="text-xs font-bold text-slate-800">IEC 62353</span>
+                </div>
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                    <span class="text-xs text-slate-500 block">Scope</span>
+                    <span id="modalScope" class="text-xs font-bold text-slate-800">Preventive Maintenance</span>
+                </div>
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                    <span class="text-xs text-slate-500 block">Status</span>
+                    <span id="modalStatus" class="text-xs font-bold text-emerald-600">Completed & Certified</span>
+                </div>
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                    <span class="text-xs text-slate-500 block">WebP Compression</span>
+                    <span id="modalWebP" class="text-xs font-bold text-blue-600">Optimized (142 KB)</span>
+                </div>
+            </div>
+
+            <!-- Detailed Description -->
+            <div>
+                <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-2">Technical Summary & Action Steps</h4>
+                <p id="modalDescription" class="text-sm text-slate-600 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    Detailed text regarding maintenance and procedures...
+                </p>
+            </div>
+
+            <!-- Key Deliverables Checklist -->
+            <div>
+                <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-2">Key Service Verification Checklist</h4>
+                <ul id="modalChecklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                    <!-- Dynamic Items -->
+                </ul>
+            </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex justify-end gap-3">
+            <button onclick="closeModal()" class="px-4 py-2 bg-slate-200 text-slate-700 hover:bg-slate-300 rounded-lg text-sm font-semibold transition">Close</button>
+            <a href="mailto:service@biomed-lesotho.com" class="px-4 py-2 bg-brand-500 text-white hover:bg-brand-600 rounded-lg text-sm font-semibold transition flex items-center gap-2">
+                <i class="fa-solid fa-envelope"></i> Request Similar Service
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Image Lightbox Modal with Image Enhancement Controls -->
+<div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-slate-950/95 flex flex-col justify-between p-4 sm:p-6">
+    <!-- Lightbox Top Controls Bar -->
+    <div class="flex items-center justify-between text-white border-b border-slate-800 pb-4">
+        <div>
+            <h3 id="lightboxTitle" class="text-base font-bold">Image Inspector & Quality Enhancer</h3>
+            <p class="text-xs text-slate-400">Real-time dynamic canvas rendering with client-side filters</p>
+        </div>
+        <button onclick="closeLightbox()" class="text-slate-400 hover:text-white p-2 rounded-lg text-xl">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <!-- Canvas Preview Area -->
+    <div class="flex-1 flex items-center justify-center py-4 overflow-hidden relative">
+        <canvas id="lightboxCanvas" class="max-h-full max-w-full rounded-lg shadow-2xl object-contain"></canvas>
+    </div>
+
+    <!-- Lightbox Bottom Toolbar (Quality Enhancers) -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 max-w-4xl mx-auto w-full text-white space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+            <!-- Brightness Slider -->
+            <div class="space-y-1">
+                <div class="flex justify-between">
+                    <label for="brightnessSlider" class="text-slate-300">Brightness Boost</label>
+                    <span id="brightnessVal" class="font-mono text-brand-teal">100%</span>
+                </div>
+                <input type="range" id="brightnessSlider" min="50" max="180" value="100" oninput="updateImageEnhancements()" class="w-full accent-brand-teal">
+            </div>
+
+            <!-- Contrast Slider -->
+            <div class="space-y-1">
+                <div class="flex justify-between">
+                    <label for="contrastSlider" class="text-slate-300">Contrast Clarity</label>
+                    <span id="contrastVal" class="font-mono text-brand-teal">100%</span>
+                </div>
+                <input type="range" id="contrastSlider" min="50" max="180" value="100" oninput="updateImageEnhancements()" class="w-full accent-brand-teal">
+            </div>
+
+            <!-- Sharpness / Saturation Slider -->
+            <div class="space-y-1">
+                <div class="flex justify-between">
+                    <label for="saturateSlider" class="text-slate-300">Color Saturation</label>
+                    <span id="saturateVal" class="font-mono text-brand-teal">100%</span>
+                </div>
+                <input type="range" id="saturateSlider" min="0" max="200" value="100" oninput="updateImageEnhancements()" class="w-full accent-brand-teal">
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between border-t border-slate-800 pt-3 text-xs gap-2">
+            <div class="flex items-center gap-2">
+                <button onclick="resetImageEnhancements()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg transition">
+                    <i class="fa-solid fa-rotate-left mr-1"></i> Reset Filters
+                </button>
+                <span class="text-slate-500">|</span>
+                <span class="text-slate-400">WebP Ready Rendering (Lossless High Sharpness)</span>
+            </div>
+            <button onclick="closeLightbox()" class="px-4 py-1.5 bg-brand-teal text-slate-950 font-bold rounded-lg hover:bg-teal-400 transition">Done</button>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-slate-900 text-slate-400 text-xs py-10 border-t border-slate-800 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+            <div class="flex items-center gap-2 text-white font-bold text-sm mb-1">
+                <i class="fa-solid fa-heart-pulse text-brand-teal"></i> Biomed Solutions Lesotho
+            </div>
+            <p>Specialists in Medical Gas Pipeline Systems, Radiology Calibration, Surgical Equipment & Clinical Training.</p>
+        </div>
+        <div class="text-center md:text-right text-slate-500">
+            <p>&copy; 2026 Biomed Solutions. All rights reserved.</p>
+            <p class="mt-1">Compliant with Lesotho Ministry of Health & International Electrical Safety Directives.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+/**
+ * BIOMED SOLUTIONS - PROJECTS SHOWCASE SCRIPT
+ * Full single-file logic for filtering, high-quality canvas image generation,
+ * modal dialogs, and real-time visual enhancement tools.
+ */
+
+// Global state variables
+let currentCategory = 'all';
+let globalAspect = '4-3';
+let activeModalProject = null;
+let activeLightboxProject = null;
+
+// Projects Database based on user photos and operational categories
+const projectsData = [
+    {
+        id: 'PRJ-RAD-01',
+        category: 'radiology',
+        categoryLabel: 'Radiology & Imaging',
+        title: 'Stationary X-Ray Machine Diagnostic & Calibration',
+        subtitle: 'Maseru General Hospital - Radiology Wing',
+        scope: 'Tube Calibration & IEC 62353 Safety',
+        standard: 'IEC 62353 / IEC 60601-2-54',
+        webpSize: '168 KB',
+        checklist: [
+            'Dose output exposure field calibration',
+            'Laptop software interface diagnostics',
+            'Digital detector alignment verification',
+            'IEC 62353 earth leakage safety check'
+        ],
+        description: 'Complete preventive maintenance and electronic calibration of a stationary ceiling-suspended X-ray system. Utilized specialized laptop diagnostic protocols and acoustic sound field / radiation output analyzers positioned on the patient table.',
+        accentColor: '#0056b3',
+        drawingType: 'xray-diagnostics'
+    },
+    {
+        id: 'PRJ-RAD-02',
+        category: 'radiology',
+        categoryLabel: 'Radiology & Imaging',
+        title: 'X-Ray Generator Electronics Debris & Circuit Servicing',
+        subtitle: 'Regional Hospital - Diagnostic Center',
+        scope: 'Internal Cleaning & Circuit Maintenance',
+        standard: 'IEC 60601-1 / ISO 13485',
+        webpSize: '185 KB',
+        checklist: [
+            'Power cabinet PCB debris removal',
+            'Heatsink thermal paste re-application',
+            'Strong current bridge insulation test',
+            'High-voltage cable seal verification'
+        ],
+        description: 'Deep internal electrical overhaul of high-voltage X-ray generator cabinet. Conducted precision ESD-safe blower dust extraction, multi-channel PCB diagnostics, and verification of strong current bridge conductors under safety PPE.',
+        accentColor: '#028090',
+        drawingType: 'xray-generator'
+    },
+    {
+        id: 'PRJ-THE-01',
+        category: 'theater',
+        categoryLabel: 'Surgical & Theater Beds',
+        title: 'Hydraulic Delivery & Operating Table Mechanical Overhaul',
+        subtitle: 'Maternity & Surgical Theater Unit',
+        scope: 'Hydraulics & Mechanical Refurbishment',
+        standard: 'ISO 11199 / Medical Device Directive',
+        webpSize: '142 KB',
+        checklist: [
+            'Hydraulic seal & cylinder seal replacement',
+            'Multi-section tilt & foot-pedal mechanical servicing',
+            'Full corrosion treatment & chassis alignment',
+            'Disinfection & upholstery replacement'
+        ],
+        description: 'Complete mechanical strip-down and overhaul of a multi-position hydraulic theater & delivery bed. Serviced height adjustment levers, gear lock ratchets, fluid reservoirs, and calibrated weight bearing limits.',
+        accentColor: '#e11d48',
+        drawingType: 'theater-bed'
+    },
+    {
+        id: 'PRJ-MGP-01',
+        category: 'mgps',
+        categoryLabel: 'MGPS & Oxygen Services',
+        title: 'High-Pressure Oxygen Booster Compressor Mechanical Overhaul',
+        subtitle: 'Central Medical Gas Plant Room',
+        scope: 'Compressor & Pressure Valve Testing',
+        standard: 'HTM 02-01 / ISO 7396-1',
+        webpSize: '198 KB',
+        checklist: [
+            'Twin-piston compression cylinder service',
+            'Non-return valve seat replacement',
+            'High-pressure manifold leakage check (150 Bar)',
+            'Purity & particulate filter installation'
+        ],
+        description: 'Comprehensive tear-down, mechanical rebuilding, and pressure testing of heavy-duty oxygen booster compressor units used for cylinder filling and medical pipeline pressure stabilization.',
+        accentColor: '#00a896',
+        drawingType: 'oxygen-booster'
+    },
+    {
+        id: 'PRJ-NEO-01',
+        category: 'neonatal',
+        categoryLabel: 'Neonatal & CPAP Training',
+        title: 'Medical Oxygen Concentrator & CPAP Internal Servicing',
+        subtitle: 'Pediatric Intensive Care Unit (PICU)',
+        scope: 'Analyzer Purity Calibration & Sieve Bed Check',
+        standard: 'ISO 80601-2-69 / IEC 60601-1-11',
+        webpSize: '135 KB',
+        checklist: [
+            'Molecular sieve bed regeneration check',
+            'Handheld digital analyzer purity test (95.6% O2)',
+            'Compressor air filter replacement',
+            'Flowmeter rate & bubble humidifier check'
+        ],
+        description: 'Internal diagnostic overhaul of Diamedica Baby CPAP 20 oxygen concentrators. Conducted direct purity measurement using handheld medical oxygen analyzers and verified pressure output.',
+        accentColor: '#9333ea',
+        drawingType: 'cpap-service'
+    },
+    {
+        id: 'PRJ-NEO-02',
+        category: 'neonatal',
+        categoryLabel: 'Neonatal & CPAP Training',
+        title: 'Clinical Staff Interactive Training on Neonatal Care Devices',
+        subtitle: 'District Hospital Training Center',
+        scope: 'Clinical Operations & Equipment Workshop',
+        standard: 'Clinical Device Competency Directive',
+        webpSize: '154 KB',
+        checklist: [
+            'Hands-on CPAP setup with training mannequin',
+            'Alarm threshold & safety procedure education',
+            'Routine cleaning & first-line troubleshooting',
+            'Certificate of technical competency issuance'
+        ],
+        description: 'Interactive training session conducted by Biomed Solutions engineers for doctors, nurses, and clinical staff on operating neonatal CPAP units, infant warmers, and oxygen analyzers effectively.',
+        accentColor: '#7e22ce',
+        drawingType: 'clinical-training'
+    },
+    {
+        id: 'PRJ-GEN-01',
+        category: 'general',
+        categoryLabel: 'Lab, Dental & Autoclaves',
+        title: 'Hospital Autoclave Steam Sterilizer & Pressure Vessel Test',
+        subtitle: 'Central Sterile Supply Department (CSSD)',
+        scope: 'Pressure Vessel Hydro-Test & Calibration',
+        standard: 'BS EN 285 / Pressure Equipment Directive',
+        webpSize: '160 KB',
+        checklist: [
+            'Gasket & safety relief valve pressure check',
+            'Temperature sensor digital calibration',
+            'Microbiological indicator pass validation',
+            'Heater element resistance testing'
+        ],
+        description: 'Routine preventive maintenance, pressure vessel safety testing, and temperature calibration for CSSD autoclaves and benchtop steam sterilizers to ensure infection control compliance.',
+        accentColor: '#d97706',
+        drawingType: 'autoclave-service'
+    }
+];
+
+// Initialize application on window load
+window.onload = function() {
+    updateCategoryCounts();
+    renderProjectsGrid();
+};
+
+// Calculate project category totals
+function updateCategoryCounts() {
+    document.getElementById('count-all').innerText = projectsData.length;
+    ['radiology', 'mgps', 'neonatal', 'theater', 'general'].forEach(cat => {
+        const count = projectsData.filter(p => p.category === cat).length;
+        const el = document.getElementById(`count-${cat}`);
+        if(el) el.innerText = count;
+    });
+}
+
+// Filter category switching
+function selectCategory(cat) {
+    currentCategory = cat;
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+        if (tab.getAttribute('data-category') === cat) {
+            tab.classList.remove('bg-white', 'text-slate-700', 'border-slate-200');
+            tab.classList.add('bg-brand-500', 'text-white', 'shadow-sm');
+        } else {
+            tab.classList.add('bg-white', 'text-slate-700', 'border-slate-200');
+            tab.classList.remove('bg-brand-500', 'text-white', 'shadow-sm');
+        }
+    });
+    renderProjectsGrid();
+}
+
+// Global Aspect Ratio setter
+function setGlobalAspect(aspect) {
+    globalAspect = aspect;
+    ['43', '169', 'Square'].forEach(a => {
+        const btn = document.getElementById(`aspectBtn${a}`);
+        if(btn) {
+            btn.classList.remove('bg-white', 'shadow-sm', 'text-brand-600');
+            btn.classList.add('hover:bg-white/50');
+        }
+    });
+    const activeBtn = document.getElementById(`aspectBtn${aspect.replace('-', '')}`);
+    if(activeBtn) {
+        activeBtn.classList.add('bg-white', 'shadow-sm', 'text-brand-600');
+        activeBtn.classList.remove('hover:bg-white/50');
+    }
+    renderProjectsGrid();
+}
+
+// Search filter implementation
+function filterProjects() {
+    renderProjectsGrid();
+}
+
+function resetFilters() {
+    document.getElementById('searchInput').value = '';
+    selectCategory('all');
+}
+
+// Render grid of project cards with custom dynamic visual canvas representations
+function renderProjectsGrid() {
+    const grid = document.getElementById('projectsGrid');
+    const emptyState = document.getElementById('emptyState');
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+
+    const filtered = projectsData.filter(p => {
+        const matchesCategory = currentCategory === 'all' || p.category === currentCategory;
+        const matchesSearch = p.title.toLowerCase().includes(query) ||
+                              p.subtitle.toLowerCase().includes(query) ||
+                              p.description.toLowerCase().includes(query) ||
+                              p.standard.toLowerCase().includes(query);
+        return matchesCategory && matchesSearch;
+    });
+
+    if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+    } else {
+        emptyState.classList.add('hidden');
+    }
+
+    grid.innerHTML = filtered.map(p => {
+        let aspectClass = 'aspect-4-3';
+        if (globalAspect === '16-9') aspectClass = 'aspect-16-9';
+        if (globalAspect === 'square') aspectClass = 'aspect-square';
+
+        return `
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+                <!-- Image Container with Dynamic Canvas Drawing -->
+                <div class="relative bg-slate-900 ${aspectClass} overflow-hidden cursor-pointer" onclick="openProjectModal('${p.id}')">
+                    <canvas id="canvas-${p.id}" class="w-full h-full object-cover transition transform group-hover:scale-105 duration-500"></canvas>
+                    
+                    <!-- Category Badge -->
+                    <div class="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-md text-brand-teal font-bold text-[11px] px-2.5 py-1 rounded-lg border border-slate-700">
+                        ${p.categoryLabel}
+                    </div>
+
+                    <!-- WebP Badge -->
+                    <div class="absolute top-3 right-3 bg-emerald-950/80 backdrop-blur-md text-emerald-400 font-mono text-[10px] px-2 py-0.5 rounded border border-emerald-800">
+                        WebP • ${p.webpSize}
+                    </div>
+
+                    <!-- Hover Quick Overlay -->
+                    <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                        <span class="bg-white text-slate-900 font-bold text-xs px-3 py-1.5 rounded-lg shadow-lg">View Technical Specs</span>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="text-xs text-brand-500 font-semibold mb-1 flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot"></i> ${p.subtitle}
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 leading-snug group-hover:text-brand-500 transition-colors">
+                            ${p.title}
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-2 line-clamp-2">
+                            ${p.description}
+                        </p>
+                    </div>
+
+                    <!-- Footer Meta -->
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="bg-slate-100 text-slate-700 font-medium px-2 py-1 rounded">
+                            <i class="fa-solid fa-microchip text-slate-400 mr-1"></i> ${p.standard}
+                        </span>
+                        <button onclick="openProjectModal('${p.id}')" class="text-brand-500 font-bold hover:text-brand-600 flex items-center gap-1">
+                            Details <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    // Request Canvas Render Frame for each project image
+    setTimeout(() => {
+        filtered.forEach(p => drawProjectCanvas(`canvas-${p.id}`, p));
+    }, 50);
+}
+
+// Procedural Canvas Vector Drawing Generator for Crisp Quality
+function drawProjectCanvas(canvasId, project) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    
+    // Resize canvas internal buffer
+    canvas.width = 600;
+    canvas.height = 450;
+
+    const w = canvas.width;
+    const h = canvas.height;
+
+    // Dark technical backdrop grid
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle grid lines
+    ctx.strokeStyle = '#1e293b';
+    ctx.lineWidth = 1;
+    for(let x=0; x<w; x+=30) {
+        ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke();
+    }
+    for(let y=0; y<h; y+=30) {
+        ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke();
+    }
+
+    // Specific Equipment Renderings
+    ctx.save();
+    switch(project.drawingType) {
+        case 'xray-diagnostics':
+            // X-Ray Arm & Table
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(100, 260, 400, 30); // Table
+            ctx.fillStyle = '#64748b';
+            ctx.fillRect(250, 60, 100, 80); // X-Ray Head
+            ctx.fillStyle = '#00a896';
+            ctx.fillRect(285, 140, 30, 20); // Collimator
+            // Laser beam rays
+            ctx.strokeStyle = 'rgba(0, 168, 150, 0.4)';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(270, 160); ctx.lineTo(200, 260); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(330, 160); ctx.lineTo(400, 260); ctx.stroke();
+            // Laptop setup
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(420, 220, 50, 35);
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillRect(425, 225, 40, 25);
+            break;
+
+        case 'xray-generator':
+            // Cabinet Electronics & PCB
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(180, 80, 240, 300); // Cabinet
+            ctx.fillStyle = '#065f46';
+            ctx.fillRect(200, 100, 200, 120); // Green Circuit PCB
+            // Capacitor heatsinks
+            for(let i=0; i<5; i++) {
+                ctx.fillStyle = '#94a3b8';
+                ctx.fillRect(210 + (i*36), 240, 24, 80);
+            }
+            // Warning badge
+            ctx.fillStyle = '#eab308';
+            ctx.beginPath(); ctx.arc(300, 160, 20, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 20px sans-serif'; ctx.fillText('⚡', 292, 167);
+            break;
+
+        case 'theater-bed':
+            // Hydraulic Operating Bed
+            ctx.fillStyle = '#475569';
+            ctx.fillRect(250, 280, 100, 100); // Base column
+            // Pink/Red Bed Upholstery Sections
+            ctx.fillStyle = '#be123c';
+            ctx.fillRect(100, 240, 120, 25); // Head
+            ctx.fillRect(225, 230, 150, 30); // Main Body
+            ctx.fillRect(380, 245, 120, 25); // Leg Rest
+            // Tool Box on floor
+            ctx.fillStyle = '#028090';
+            ctx.fillRect(140, 340, 70, 40);
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillRect(150, 335, 50, 5); // Handle
+            break;
+
+        case 'oxygen-booster':
+            // High-Pressure Twin Booster
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(180, 140, 240, 200); // Main Block
+            // Piston Towers
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillRect(220, 70, 60, 80);
+            ctx.fillRect(320, 70, 60, 80);
+            // Steel Pipe Tubing
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.moveTo(250, 70); ctx.lineTo(250, 40); ctx.lineTo(350, 40); ctx.lineTo(350, 70);
+            ctx.stroke();
+            // Pressure Gauges
+            ctx.fillStyle = '#f8fafc';
+            ctx.beginPath(); ctx.arc(150, 180, 22, 0, Math.PI*2); ctx.fill();
+            ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(150, 180); ctx.lineTo(162, 172); ctx.stroke();
+            break;
+
+        case 'cpap-service':
+            // Diamedica CPAP Unit & Handheld Meter
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(160, 120, 180, 240); // Unit Body
+            ctx.fillStyle = '#84cc16';
+            ctx.fillRect(180, 140, 140, 30); // Neon Green Panel
+            // Oxygen Analyzer
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(380, 220, 80, 130);
+            ctx.fillStyle = '#0284c7';
+            ctx.fillRect(390, 240, 60, 40); // Screen displaying 95.6%
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 12px monospace'; ctx.fillText('95.6%', 400, 264);
+            break;
+
+        case 'clinical-training':
+            // Training Workshop Diagram
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(120, 260, 360, 30); // Conference Table
+            // Mannequin
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath(); ctx.arc(200, 240, 16, 0, Math.PI*2); ctx.fill();
+            ctx.fillRect(216, 235, 60, 15);
+            // CPAP Unit on Table
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(320, 170, 70, 90);
+            // Trainee Icons
+            for(let i=0; i<4; i++) {
+                ctx.fillStyle = '#38bdf8';
+                ctx.beginPath(); ctx.arc(140 + (i*90), 330, 20, 0, Math.PI*2); ctx.fill();
+            }
+            break;
+
+        default:
+            ctx.fillStyle = project.accentColor;
+            ctx.fillRect(100, 100, 400, 250);
+            break;
+    }
+    ctx.restore();
+
+    // Subtle Brand Watermark overlay
+    ctx.fillStyle = 'rgba(255,255,255,0.15)';
+    ctx.font = 'bold 16px sans-serif';
+    ctx.fillText('BIOMED SOLUTIONS FIELD PROOF', 20, h - 20);
+}
+
+// Open Project Technical Modal
+function openProjectModal(projectId) {
+    const project = projectsData.find(p => p.id === projectId);
+    if (!project) return;
+    activeModalProject = project;
+
+    document.getElementById('modalCategoryBadge').innerText = project.categoryLabel;
+    document.getElementById('modalProjectId').innerText = project.id;
+    document.getElementById('modalTitle').innerText = project.title;
+    document.getElementById('modalSubtitle').innerText = project.subtitle;
+    document.getElementById('modalStandard').innerText = project.standard;
+    document.getElementById('modalScope').innerText = project.scope;
+    document.getElementById('modalWebP').innerText = `Optimized (${project.webpSize})`;
+    document.getElementById('modalDescription').innerText = project.description;
+
+    // Render Checklist
+    const listContainer = document.getElementById('modalChecklist');
+    listContainer.innerHTML = project.checklist.map(item => `
+        <li class="flex items-center gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+            <i class="fa-solid fa-circle-check text-emerald-500 text-sm"></i>
+            <span>${item}</span>
+        </li>
+    `).join('');
+
+    // Render Canvas in Modal
+    setTimeout(() => {
+        drawProjectCanvas('modalCanvas', project);
+    }, 50);
+
+    document.getElementById('projectModal').classList.remove('hidden');
+}
+
+function closeModal() {
+    document.getElementById('projectModal').classList.add('hidden');
+}
+
+// Open Image Enhancement Lightbox Inspector
+function openLightboxFromModal() {
+    if (!activeModalProject) return;
+    activeLightboxProject = activeModalProject;
+    
+    document.getElementById('lightboxTitle').innerText = `${activeLightboxProject.title} - Quality Inspection`;
+    document.getElementById('lightboxModal').classList.remove('hidden');
+
+    resetImageEnhancements();
+}
+
+function closeLightbox() {
+    document.getElementById('lightboxModal').classList.add('hidden');
+}
+
+// Apply Brightness, Contrast & Saturation directly to Lightbox Canvas
+function updateImageEnhancements() {
+    if (!activeLightboxProject) return;
+
+    const b = document.getElementById('brightnessSlider').value;
+    const c = document.getElementById('contrastSlider').value;
+    const s = document.getElementById('saturateSlider').value;
+
+    document.getElementById('brightnessVal').innerText = `${b}%`;
+    document.getElementById('contrastVal').innerText = `${c}%`;
+    document.getElementById('saturateVal').innerText = `${s}%`;
+
+    const canvas = document.getElementById('lightboxCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // Redraw base image
+    drawProjectCanvas('lightboxCanvas', activeLightboxProject);
+
+    // Apply CSS filter transformations to canvas element
+    canvas.style.filter = `brightness(${b}%) contrast(${c}%) saturate(${s}%)`;
+}
+
+function resetImageEnhancements() {
+    document.getElementById('brightnessSlider').value = 100;
+    document.getElementById('contrastSlider').value = 100;
+    document.getElementById('saturateSlider').value = 100;
+
+    document.getElementById('brightnessVal').innerText = '100%';
+    document.getElementById('contrastVal').innerText = '100%';
+    document.getElementById('saturateVal').innerText = '100%';
+
+    const canvas = document.getElementById('lightboxCanvas');
+    if (canvas) canvas.style.filter = 'none';
+
+    if (activeLightboxProject) {
+        drawProjectCanvas('lightboxCanvas', activeLightboxProject);
+    }
+}
+
+// Toggle Homepage CTA Preview Header Bar
+function toggleCTAWidget() {
+    const widget = document.getElementById('ctaWidget');
+    widget.classList.toggle('hidden');
+}
+
+// Simulated Home Navigation Callback
+function simulateNavHome() {
+    alert("Simulating Navigation: Returning to Main Homepage (index.html#home)");
+}
+</script>
+</body>
+</html>

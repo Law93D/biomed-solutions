@@ -1313,7 +1313,7 @@ section {
     text-align: center;
     font-size: 2rem;
     color: var(--primary);
-    margin-bottom: 3rem;
+    margin-bottom: 1rem;
     position: relative;
 }
 
@@ -1359,7 +1359,7 @@ section {
 }
 
 .contact-form-section {
-    padding: 5rem 5%;
+    padding: 0.1rem 5% 5rem;
     background: var(--light);
 }
 
